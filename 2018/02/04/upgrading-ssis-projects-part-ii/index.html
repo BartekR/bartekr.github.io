@@ -4,15 +4,24 @@
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="The problem I want to solve is automation of the SSIS project upgrade. Previously I wrote about the options to use Application.Upgrade() or Application.SaveAndUpdateVersionToXml() methods. This post is about the first of those options.\nIf you take a look at the documentation link provided above you will see just the information about the function and its parameters, nothing more. Luckily, at the time of writing there is another version of the documentation on MSDN: https://msdn.microsoft.com/en-us/library/microsoft.sqlserver.dts.runtime.application.upgrade.aspx with the example of upgrading the packages stored in the filesystem. If the page disappears, I have a backup copy on my GitHub:\n">
 <title>Upgrading SSIS projects, part II</title>
 
-<link rel='canonical' href='https://blog.bartekr.net/2018/02/04/upgrading-ssis-projects-part-ii/'>
 
-<link rel="stylesheet" href="/scss/style.min.12cc436ab5f8511a88ba664cf1ef0912660ff4b5b07ea9078eb9fd7832b1e898.css"><meta property='og:title' content="Upgrading SSIS projects, part II">
+<link rel="canonical" href="https://blog.bartekr.net/2018/02/04/upgrading-ssis-projects-part-ii/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.254d7e016571351f8c8cba50023af616229569c622878587022f845829276d2e.css"><meta property='og:title' content="Upgrading SSIS projects, part II">
 <meta property='og:description' content="The problem I want to solve is automation of the SSIS project upgrade. Previously I wrote about the options to use Application.Upgrade() or Application.SaveAndUpdateVersionToXml() methods. This post is about the first of those options.\nIf you take a look at the documentation link provided above you will see just the information about the function and its parameters, nothing more. Luckily, at the time of writing there is another version of the documentation on MSDN: https://msdn.microsoft.com/en-us/library/microsoft.sqlserver.dts.runtime.application.upgrade.aspx with the example of upgrading the packages stored in the filesystem. If the page disappears, I have a backup copy on my GitHub:\n">
 <meta property='og:url' content='https://blog.bartekr.net/2018/02/04/upgrading-ssis-projects-part-ii/'>
 <meta property='og:site_name' content='BartekR'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='migration' /><meta property='article:tag' content='SSIS' /><meta property='article:tag' content='SSIS internals' /><meta property='article:published_time' content='2018-02-04T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2018-02-04T00:00:00&#43;00:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='migration' /><meta property='article:tag' content='SSIS' /><meta property='article:tag' content='SSIS internals' /><meta property='article:published_time' content='2018-02-04T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2018-02-04T00:00:00&#43;00:00'/><meta property='og:image' content='https://blog.bartekr.net/2018/02/04/upgrading-ssis-projects-part-ii/images/Debugging.png' />
 <meta name="twitter:title" content="Upgrading SSIS projects, part II">
-<meta name="twitter:description" content="The problem I want to solve is automation of the SSIS project upgrade. Previously I wrote about the options to use Application.Upgrade() or Application.SaveAndUpdateVersionToXml() methods. This post is about the first of those options.\nIf you take a look at the documentation link provided above you will see just the information about the function and its parameters, nothing more. Luckily, at the time of writing there is another version of the documentation on MSDN: https://msdn.microsoft.com/en-us/library/microsoft.sqlserver.dts.runtime.application.upgrade.aspx with the example of upgrading the packages stored in the filesystem. If the page disappears, I have a backup copy on my GitHub:\n">
+<meta name="twitter:description" content="The problem I want to solve is automation of the SSIS project upgrade. Previously I wrote about the options to use Application.Upgrade() or Application.SaveAndUpdateVersionToXml() methods. This post is about the first of those options.\nIf you take a look at the documentation link provided above you will see just the information about the function and its parameters, nothing more. Luckily, at the time of writing there is another version of the documentation on MSDN: https://msdn.microsoft.com/en-us/library/microsoft.sqlserver.dts.runtime.application.upgrade.aspx with the example of upgrading the packages stored in the filesystem. If the page disappears, I have a backup copy on my GitHub:\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://blog.bartekr.net/2018/02/04/upgrading-ssis-projects-part-ii/images/Debugging.png' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8HV67CGLR"></script>
       <script>
         var doNotTrack = false;
@@ -316,12 +325,21 @@
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+    <div class="article-image">
+        <a href="/2018/02/04/upgrading-ssis-projects-part-ii/">
+            <img alt="Featured image of post Upgrading SSIS projects, part II" height="253" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/2018/02/04/upgrading-ssis-projects-part-ii/images/Debugging.png" width="632">
+        </a>
+    </div>
+    
 
     <div class="article-details">
     
     <header class="article-category">
         
-            <a href="/categories/internals/" >
+            
+            
+            
+            <a href="/categories/internals/" style="background-color: hsl(201, 60%, 84%); color: hsl(201, 60%, 15%);">
                 Internals
             </a>
         
@@ -334,18 +352,20 @@
         </h2>
     
         
-
-        
     </div>
 
     
     
     
     
-    <footer class="article-time">
+    
+    
+    
+    <footer class="article-meta">
         
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
   <circle cx="18" cy="18" r="4" />
@@ -354,13 +374,11 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                <time class="article-time--published">Feb 04, 2018</time>
-            </div>
-        
+                    <time class="article-time--published" datetime='2018-02-04T00:00:00Z'>Feb 04, 2018</time>
+                
 
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <circle cx="12" cy="12" r="9" />
   <polyline points="12 7 12 12 15 15" />
@@ -368,14 +386,17 @@
 
 
 
-                <time class="article-time--reading">
-                    6 minutes read
-                </time>
+                    <time class="article-time--reading">
+                        6 minutes read
+                    </time>
+                
             </div>
         
-    </footer>
-    
 
+        
+
+        
+    </footer>
     
 </div>
 
@@ -415,7 +436,6 @@
     >https://msdn.microsoft.com/en-us/library/microsoft.sqlserver.dts.runtime.application.upgrade.aspx</a> with the example of upgrading the packages stored in the filesystem. If the page disappears, I have a <a class="link" href="https://gist.github.com/BartekR/c32ccac38321811b7277cce87c2ee976"  target="_blank" rel="noopener"
     >backup copy on my</a> GitHub:</p>
 <script src="https://gist.github.com/BartekR/c32ccac38321811b7277cce87c2ee976.js"></script>
-
 <p>Great! So, we just copy the example, change the filenames and folders to reflect our project location, and that&rsquo;s it!</p>
 <p>No, it isn’t. It doesn&rsquo;t work.</p>
 <p><em>Failed to backup the old package: The given path&rsquo;s format is not supported.</em></p>
@@ -542,7 +562,7 @@
 </section>
 
 
-    <footer class="article-footer">
+    <footer class="article-meta article-footer">
     
     <section class="article-tags">
         
@@ -565,28 +585,38 @@
 
     
 
-<aside class="related-content--wrapper">
+<aside>
     <h2 class="section-title">Related content</h2>
-    <div class="related-content">
-        <div class="flex article-list--tile">
+    <div class="subsection-list">
+        <div class="article-list--tile">
             
                 
-<article class="">
+<article class="has-image">
     <a href="/2017/12/24/upgrading-ssis-projects-part-i/">
         
+        <div class="article-image">
+            <img alt="Featured image of post Upgrading SSIS projects, part I" height="150" loading="lazy" src="/2017/12/24/upgrading-ssis-projects-part-i/images/TargetServerVersion2017_hu_f25e9ba4043e3276.png" srcset="/2017/12/24/upgrading-ssis-projects-part-i/images/TargetServerVersion2017_hu_f25e9ba4043e3276.png 1x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #379bfc80 0%, #ecf0f1C0 100%);">
             <h2 class="article-title">Upgrading SSIS projects, part I</h2>
         </div>
     </a>
 </article>
             
                 
-<article class="">
+<article class="has-image">
     <a href="/2017/11/06/so-you-want-to-migrate-ssisdb/">
         
+        <div class="article-image">
+            <img alt="Featured image of post So, you want to migrate SSIS(DB)?" height="150" loading="lazy" src="/2017/11/06/so-you-want-to-migrate-ssisdb/images/SSISMigrationHeaderImg_hu_add1d560440adf19.png" srcset="/2017/11/06/so-you-want-to-migrate-ssisdb/images/SSISMigrationHeaderImg_hu_add1d560440adf19.png 1x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #fdfdfd80 0%, #fdfdfdC0 100%);">
             <h2 class="article-title">So, you want to migrate SSIS(DB)?</h2>
         </div>
     </a>
@@ -604,11 +634,16 @@
 </article>
             
                 
-<article class="">
+<article class="has-image">
     <a href="/2017/06/25/learning-something-new-connections-in-ssis-package/">
         
+        <div class="article-image">
+            <img alt="Featured image of post Learning something new: connections in SSIS package" height="150" loading="lazy" src="/2017/06/25/learning-something-new-connections-in-ssis-package/images/DTS_ExecutablesLight_hu_91a09f8fc5d043.png" srcset="/2017/06/25/learning-something-new-connections-in-ssis-package/images/DTS_ExecutablesLight_hu_91a09f8fc5d043.png 1x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #a6242580 0%, #fdfdfdC0 100%);">
             <h2 class="article-title">Learning something new: connections in SSIS package</h2>
         </div>
     </a>
@@ -632,7 +667,8 @@
      
     
         
-    <script src="https://utteranc.es/client.js" 
+
+        <script src="https://utteranc.es/client.js" 
         repo="BartekR/bartekr.github.io"
         issue-term="url"
         
@@ -695,7 +731,7 @@
         
             (c) Bartosz Ratajczyk <br/>
         Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
-        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
     </section>
 </footer>
 
@@ -729,22 +765,14 @@
         lightbox.init();
     }
 </script>
+
     
 
             </main>
         </div>
-        <script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+        
+<script type="text/javascript" src="/ts/main.1ff1e5fdc4e178ed422e50aa407526dc552f26342d729343fded19416194382c.js" defer></script>
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-
-        document.head.appendChild(customFont);
-    }());
-</script>
 
     </body>
 </html>

@@ -1,1 +1,0 @@
-# bartekr.github.io

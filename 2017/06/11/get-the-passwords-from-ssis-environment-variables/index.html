@@ -4,15 +4,24 @@
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="SSIS has a neat feature - it encodes all the sensitive data when you set it as - well - sensitive. It&rsquo;s a great thing for environment variables - you write once, use it to configure the project and then you can forget the password. Or write it down for later use. In the future. Some day. Maybe.\nBut what if you need to do the configuration on another server? Or you&rsquo;re just curious how to decode encrypted data? SSIS has to do it somehow, right?\n">
 <title>Get the passwords from SSIS Environment variables</title>
 
-<link rel='canonical' href='https://blog.bartekr.net/2017/06/11/get-the-passwords-from-ssis-environment-variables/'>
 
-<link rel="stylesheet" href="/scss/style.min.12cc436ab5f8511a88ba664cf1ef0912660ff4b5b07ea9078eb9fd7832b1e898.css"><meta property='og:title' content="Get the passwords from SSIS Environment variables">
+<link rel="canonical" href="https://blog.bartekr.net/2017/06/11/get-the-passwords-from-ssis-environment-variables/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+
+
+<link rel="stylesheet" href="/scss/style.min.254d7e016571351f8c8cba50023af616229569c622878587022f845829276d2e.css"><meta property='og:title' content="Get the passwords from SSIS Environment variables">
 <meta property='og:description' content="SSIS has a neat feature - it encodes all the sensitive data when you set it as - well - sensitive. It&rsquo;s a great thing for environment variables - you write once, use it to configure the project and then you can forget the password. Or write it down for later use. In the future. Some day. Maybe.\nBut what if you need to do the configuration on another server? Or you&rsquo;re just curious how to decode encrypted data? SSIS has to do it somehow, right?\n">
 <meta property='og:url' content='https://blog.bartekr.net/2017/06/11/get-the-passwords-from-ssis-environment-variables/'>
 <meta property='og:site_name' content='BartekR'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='encryption' /><meta property='article:tag' content='internals' /><meta property='article:tag' content='SSIS' /><meta property='article:published_time' content='2017-06-11T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2017-06-11T00:00:00&#43;00:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='encryption' /><meta property='article:tag' content='internals' /><meta property='article:tag' content='SSIS' /><meta property='article:published_time' content='2017-06-11T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2017-06-11T00:00:00&#43;00:00'/><meta property='og:image' content='https://blog.bartekr.net/2017/06/11/get-the-passwords-from-ssis-environment-variables/images/EncrypteVariablesInEnvironment.png' />
 <meta name="twitter:title" content="Get the passwords from SSIS Environment variables">
-<meta name="twitter:description" content="SSIS has a neat feature - it encodes all the sensitive data when you set it as - well - sensitive. It&rsquo;s a great thing for environment variables - you write once, use it to configure the project and then you can forget the password. Or write it down for later use. In the future. Some day. Maybe.\nBut what if you need to do the configuration on another server? Or you&rsquo;re just curious how to decode encrypted data? SSIS has to do it somehow, right?\n">
+<meta name="twitter:description" content="SSIS has a neat feature - it encodes all the sensitive data when you set it as - well - sensitive. It&rsquo;s a great thing for environment variables - you write once, use it to configure the project and then you can forget the password. Or write it down for later use. In the future. Some day. Maybe.\nBut what if you need to do the configuration on another server? Or you&rsquo;re just curious how to decode encrypted data? SSIS has to do it somehow, right?\n"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://blog.bartekr.net/2017/06/11/get-the-passwords-from-ssis-environment-variables/images/EncrypteVariablesInEnvironment.png' />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-F8HV67CGLR"></script>
       <script>
         var doNotTrack = false;
@@ -280,12 +289,21 @@
             <main class="main full-width">
     <article class="has-image main-article">
     <header class="article-header">
+    <div class="article-image">
+        <a href="/2017/06/11/get-the-passwords-from-ssis-environment-variables/">
+            <img alt="Featured image of post Get the passwords from SSIS Environment variables" height="336" loading="lazy" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1023px) 700px, (max-width: 1279px) 950px, 1232px" src="/2017/06/11/get-the-passwords-from-ssis-environment-variables/images/EncrypteVariablesInEnvironment.png" srcset="/2017/06/11/get-the-passwords-from-ssis-environment-variables/images/EncrypteVariablesInEnvironment_hu_aafd070dcd6f3232.png 800w, /2017/06/11/get-the-passwords-from-ssis-environment-variables/images/EncrypteVariablesInEnvironment.png 812w" width="812">
+        </a>
+    </div>
+    
 
     <div class="article-details">
     
     <header class="article-category">
         
-            <a href="/categories/ssis-internals/" >
+            
+            
+            
+            <a href="/categories/ssis-internals/" style="background-color: hsl(185, 60%, 84%); color: hsl(185, 60%, 15%);">
                 SSIS Internals
             </a>
         
@@ -298,18 +316,20 @@
         </h2>
     
         
-
-        
     </div>
 
     
     
     
     
-    <footer class="article-time">
+    
+    
+    
+    <footer class="article-meta">
         
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <div class="inline-meta">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
   <circle cx="18" cy="18" r="4" />
@@ -318,13 +338,11 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>
-                <time class="article-time--published">Jun 11, 2017</time>
-            </div>
-        
+                    <time class="article-time--published" datetime='2017-06-11T00:00:00Z'>Jun 11, 2017</time>
+                
 
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <circle cx="12" cy="12" r="9" />
   <polyline points="12 7 12 12 15 15" />
@@ -332,14 +350,17 @@
 
 
 
-                <time class="article-time--reading">
-                    6 minutes read
-                </time>
+                    <time class="article-time--reading">
+                        6 minutes read
+                    </time>
+                
             </div>
         
-    </footer>
-    
 
+        
+
+        
+    </footer>
     
 </div>
 
@@ -454,9 +475,11 @@
 <li><em>other</em> - converts straight to <code>varbinary(4000)</code></li>
 </ul>
 <p>At the end, the key is closed and the value is inserted into the <code>internal.environment_variables</code> table to the <code>sensitive_variable</code> column.</p>
-<blockquote>
-<p>A side note: SMO returns variables for environment from the <code>catalog.environment_variables</code> view, not the <code>internal.environment_variables</code> table. The view does not provide sensitive data.</p>
-</blockquote>
+
+    <blockquote>
+        <p>A side note: SMO returns variables for environment from the <code>catalog.environment_variables</code> view, not the <code>internal.environment_variables</code> table. The view does not provide sensitive data.</p>
+
+    </blockquote>
 <p>Looks easy - to decrypt the variable we need to do almost the same thing as with encryption, but instead of the <code>EncryptByKey()</code> function we have to use <code>DecryptByKey()</code>. Also - as with encryption - we have to consider different paths for data decryption - we&rsquo;ll see why in a moment.</p>
 <p>To simplify the code I&rsquo;m assuming that my <code>environment_id = 10</code>. Then my encryption key and certificate have <em>_10</em> suffix. First try: convert all to <code>NVARCHAR(1000)</code></p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sql" data-lang="sql"><span class="line"><span class="cl"><span class="k">OPEN</span><span class="w"> </span><span class="k">SYMMETRIC</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">MS_Enckey_Env_10</span><span class="w">
@@ -549,7 +572,7 @@
 </section>
 
 
-    <footer class="article-footer">
+    <footer class="article-meta article-footer">
     
     <section class="article-tags">
         
@@ -572,17 +595,22 @@
 
     
 
-<aside class="related-content--wrapper">
+<aside>
     <h2 class="section-title">Related content</h2>
-    <div class="related-content">
-        <div class="flex article-list--tile">
+    <div class="subsection-list">
+        <div class="article-list--tile">
             
                 
-<article class="">
+<article class="has-image">
     <a href="/2017/05/03/what-happens-during-ssis-deployments/">
         
+        <div class="article-image">
+            <img alt="Featured image of post What happens during SSIS deployments?" height="150" loading="lazy" src="/2017/05/03/what-happens-during-ssis-deployments/images/internal.get_project_internal_hu_78d058b7705be316.png" srcset="/2017/05/03/what-happens-during-ssis-deployments/images/internal.get_project_internal_hu_78d058b7705be316.png 1x, /2017/05/03/what-happens-during-ssis-deployments/images/internal.get_project_internal_hu_6994aadc8aadd389.png 2x" width="250">
 
-        <div class="article-details">
+        </div>
+        
+
+        <div class="article-details"style="background: linear-gradient(0deg, #0d14f580 0%, #fefefeC0 100%);">
             <h2 class="article-title">What happens during SSIS deployments?</h2>
         </div>
     </a>
@@ -595,7 +623,8 @@
      
     
         
-    <script src="https://utteranc.es/client.js" 
+
+        <script src="https://utteranc.es/client.js" 
         repo="BartekR/bartekr.github.io"
         issue-term="url"
         
@@ -658,7 +687,7 @@
         
             (c) Bartosz Ratajczyk <br/>
         Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
-        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="4.0.3">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
     </section>
 </footer>
 
@@ -692,22 +721,14 @@
         lightbox.init();
     }
 </script>
+
     
 
             </main>
         </div>
-        <script type="text/javascript" src="/ts/main.acaf849f2b273f6a8368a58b001f336738d0c948d92e79b116467d0c7515f932.js" defer></script>
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+        
+<script type="text/javascript" src="/ts/main.1ff1e5fdc4e178ed422e50aa407526dc552f26342d729343fded19416194382c.js" defer></script>
 
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-
-        document.head.appendChild(customFont);
-    }());
-</script>
 
     </body>
 </html>
